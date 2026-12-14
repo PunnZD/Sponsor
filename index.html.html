@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จำลองความเข้มข้นสารละลาย: เครื่องดื่มเกลือแร่ สปอนเซอร์ (325 mL)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px -4px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(234, 179, 8, 0.08) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(15, 118, 110, 0.06) 0px, transparent 48%);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--slider-accent, #CA8A04);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--slider-accent, #CA8A04);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    @keyframes meniscusWave {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-10px); }
+    }
+    .meniscus-wave {
+      animation: meniscusWave 4s ease-in-out infinite;
+    }
+
+    @keyframes riseBubble {
+      0% { transform: translateY(8px) scale(0.75); opacity: 0; }
+      25% { opacity: 0.8; }
+      100% { transform: translateY(-105px) scale(1.15); opacity: 0; }
+    }
+    .bubble-anim {
+      animation: riseBubble 3.4s infinite ease-in;
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translate(0px, 0px); }
+      33% { transform: translate(2.5px, -3px); }
+      66% { transform: translate(-2px, 2.5px); }
+    }
+    .particle-float {
+      animation: floatParticle 3.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col selection:bg-amber-100 selection:text-amber-950">
+  <!-- Sticky Top Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 via-amber-500 to-red-600 text-slate-950 flex items-center justify-center shrink-0 shadow-sm ring-1 ring-black/10">
+            <svg class="w-6 h-6 text-white drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L5.2 16.8A2 2 0 007 20h10a2 2 0 001.8-3.2L14 8.5V3" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.5h9" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-slate-900">
+                สื่อจำลองความเข้มข้นของสารละลาย: เครื่องดื่มเกลือแร่ สปอนเซอร์ (325 มล.)
+              </h1>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                Sponsor Original · 1 กระป๋อง = 325 mL
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              คำนวณความเข้มข้น (<span class="font-mono text-slate-700">g/100 mL</span>, <span class="font-mono text-slate-700">mg/L</span>, <span class="font-mono text-slate-700">% w/v</span>) การเจือจาง (<span class="font-mono text-slate-700">C₁V₁ = C₂V₂</span>) และเทียบเกณฑ์สุขภาพ
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-load-sample-cases"
+            type="button"
+            class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition cursor-pointer flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>สร้างตัวอย่าง 3 กรณีทดสอบ (Sponsor 325 mL)</span>
+          </button>
+
+          <button
+            id="btn-log-case"
+            type="button"
+            class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>บันทึกกรณีทดสอบปัจจุบัน</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Solute Quick-Switch Bar from the Sponsor Can Label -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2" aria-label="เลือกสารจากฉลากสปอนเซอร์">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+            เลือกสารจากฉลาก Sponsor (325 mL):
+          </span>
+          <div id="solute-tabs-container" class="flex flex-wrap items-center gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+        <span class="text-[11px] font-mono text-slate-500">
+          พลังงาน 70 kcal | คาร์โบไฮเดรตทั้งหมด 19 g (6% Thai RDI)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="status-banner" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 hidden" role="status" aria-live="polite">
+    <div id="status-banner-inner" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border">
+      <div class="flex items-center gap-2">
+        <span id="status-banner-dot" class="w-2 h-2 rounded-full bg-amber-600"></span>
+        <span id="status-banner-text"></span>
+      </div>
+      <button id="btn-dismiss-banner" type="button" class="text-xs font-semibold underline opacity-75 hover:opacity-100 cursor-pointer">ปิด</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT PANEL (5 Columns): Authentic Sponsor Nutrition Label Card & Interactive Sliders -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Authentic Sponsor Nutrition Facts Card -->
+        <section aria-label="ข้อมูลโภชนาการจริงจากฉลาก Sponsor" class="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
+          <div id="solute-theme-bar" class="h-2 w-full bg-amber-500 transition-colors duration-300"></div>
+
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-yellow-100 text-amber-900 border border-yellow-300">
+                  ข้อมูลฉลากจริง · Sponsor Original Flavoured
+                </span>
+                <h2 class="text-base font-bold text-slate-900 mt-1.5">
+                  ข้อมูลโภชนาการต่อ 1 กระป๋อง (325 มล.)
+                </h2>
+              </div>
+              <button
+                id="btn-reset-sponsor"
+                type="button"
+                class="text-xs font-semibold text-slate-500 hover:text-amber-800 px-2.5 py-1.5 rounded-lg hover:bg-amber-50 transition cursor-pointer shrink-0"
+              >
+                คืนค่าฉลากเดิม
+              </button>
+            </div>
+
+            <!-- Thai Nutrition Facts Box Matching Can Image -->
+            <div class="rounded-xl border-2 border-slate-900 bg-white p-3.5 mb-4 text-xs shadow-2xs">
+              <div class="text-center font-extrabold text-sm text-slate-900 border-b border-slate-900 pb-1">
+                ข้อมูลโภชนาการ (Nutrition Facts)
+              </div>
+              <div class="flex justify-between items-center py-1 border-b-4 border-slate-900 text-[11px] font-semibold text-slate-800">
+                <span>หนึ่งหน่วยบริโภค: 1 กระป๋อง (325 มล.)</span>
+                <span class="font-mono font-bold">พลังงาน 70 kcal</span>
+              </div>
+              <div class="text-right text-[10px] font-bold text-slate-500 py-1 border-b border-slate-300">
+                ร้อยละของค่าอ้างอิงต่อวัน* (Thai RDI)
+              </div>
+
+              <div class="divide-y divide-slate-200">
+                <div class="py-1 flex justify-between text-slate-600">
+                  <span>ไขมันทั้งหมด 0 ก. / โปรตีน 0 ก. / คอเลสเตอรอล 0 มก.</span>
+                  <span class="font-mono">0%</span>
+                </div>
+                <div class="py-1 flex justify-between font-semibold text-slate-800">
+                  <span>คาร์โบไฮเดรตทั้งหมด 19 ก.</span>
+                  <span class="font-mono">6%</span>
+                </div>
+                <div id="label-row-sugar" class="py-1.5 px-2 -mx-2 rounded-lg flex justify-between items-center cursor-pointer transition">
+                  <span class="pl-2 font-bold">• น้ำตาลทั้งหมด (Total Sugars) <span class="font-mono">19 ก.</span></span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">คลิกเลือกศึกษา</span>
+                </div>
+                <div id="label-row-sodium" class="py-1.5 px-2 -mx-2 rounded-lg flex justify-between items-center cursor-pointer transition">
+                  <span class="font-bold">• โซเดียม (Sodium) <span class="font-mono">270 มก.</span></span>
+                  <span class="font-mono font-bold">14%</span>
+                </div>
+                <div id="label-row-potassium" class="py-1.5 px-2 -mx-2 rounded-lg flex justify-between items-center cursor-pointer transition">
+                  <span class="font-bold">• โพแทสเซียม (Potassium) <span class="font-mono">55 มก.</span></span>
+                  <span class="font-mono font-bold">2%</span>
+                </div>
+              </div>
+              <div class="mt-1.5 pt-1.5 border-t-2 border-slate-900 text-[10px] text-slate-500 leading-snug">
+                *ร้อยละของค่าอ้างอิงสารอาหารต่อวันสำหรับคนไทย จากความต้องการพลังงานวันละ 2,000 กิโลแคลอรี
+              </div>
+            </div>
+
+            <!-- Editable Lab Parameters (Pre-filled from Can Label) -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  ตัวแปรตั้งต้นของสารที่กำลังศึกษา
+                </span>
+                <span id="solute-pill-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                  น้ำตาลทั้งหมด (19 g)
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="input-solute-amount" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                    ปริมาณสาร/กระป๋อง <span id="label-solute-unit-hint" class="font-mono text-slate-500">(g)</span>
+                  </label>
+                  <input
+                    id="input-solute-amount"
+                    type="number"
+                    min="0"
+                    max="5000"
+                    step="0.1"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="input-daily-ref" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                    เกณฑ์อ้างอิง/วัน <span id="label-ref-unit-hint" class="font-mono text-slate-500">(g)</span>
+                  </label>
+                  <input
+                    id="input-daily-ref"
+                    type="number"
+                    min="0.1"
+                    max="20000"
+                    step="1"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="input-serving-ml" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                    ปริมาตรต่อ 1 กระป๋อง (mL)
+                  </label>
+                  <input
+                    id="input-serving-ml"
+                    type="number"
+                    min="10"
+                    max="2000"
+                    step="5"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+
+                <div>
+                  <label for="input-product-name" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                    ชื่อผลิตภัณฑ์
+                  </label>
+                  <input
+                    id="input-product-name"
+                    type="text"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Variables Card: Consumed Volume (0 - 1,300 mL) & Added Dilution Water (0 - 500 mL) -->
+        <section aria-label="ตัวแปรที่ผู้ใช้ปรับได้" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-card space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-50 text-teal-800">
+                ตัวแปรเชิงโต้ตอบ · Interactive Controls
+              </span>
+              <h2 class="text-base font-bold text-slate-900 mt-1.5">
+                ปรับปริมาณเครื่องดื่มและการเจือจางด้วยน้ำ
+              </h2>
+            </div>
+            <span id="serving-equivalent-text" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-mono tabular-nums">
+              1.00 กระป๋อง
+            </span>
+          </div>
+
+          <!-- Quick Can Presets (Half Can, 1 Can, 2 Cans, 3 Cans) -->
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-2">
+              เลือกปริมาณบริโภคตามจำนวนกระป๋อง <span class="text-slate-400">(1 กระป๋อง = 325 mL)</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="preset-btn-half" type="button" class="py-2 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer text-center">
+                <span class="block">ครึ่งกระป๋อง</span>
+                <span class="block font-mono text-[11px] opacity-85 mt-0.5">162.5 mL</span>
+              </button>
+              <button id="preset-btn-one" type="button" class="py-2 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer text-center">
+                <span class="block">1 กระป๋อง</span>
+                <span class="block font-mono text-[11px] opacity-85 mt-0.5">325 mL</span>
+              </button>
+              <button id="preset-btn-two" type="button" class="py-2 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer text-center">
+                <span class="block">2 กระป๋อง</span>
+                <span class="block font-mono text-[11px] opacity-85 mt-0.5">650 mL</span>
+              </button>
+              <button id="preset-btn-three" type="button" class="py-2 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer text-center">
+                <span class="block">3 กระป๋อง</span>
+                <span class="block font-mono text-[11px] opacity-85 mt-0.5">975 mL</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Variable 1: Consumed Beverage Volume (0 to 1,300 mL) -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="slider-consumed-ml" class="text-xs sm:text-sm font-semibold text-slate-800">
+                1. ปริมาณเครื่องดื่มที่บริโภค <span class="font-normal text-slate-400">(V<sub>เครื่องดื่ม</sub>)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-amber-50/70 border border-amber-200 rounded-xl px-2.5 py-1">
+                <input
+                  id="number-consumed-ml"
+                  type="number"
+                  min="0"
+                  max="1300"
+                  step="0.5"
+                  class="w-16 bg-transparent text-right font-mono text-sm font-bold text-amber-900 tabular-nums focus:outline-none"
+                />
+                <span class="font-mono text-xs font-semibold text-amber-700">mL</span>
+              </div>
+            </div>
+            <input id="slider-consumed-ml" type="range" min="0" max="1300" step="2.5" class="lab-slider" style="--slider-accent: #D97706;" />
+            <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+              <span>0 mL</span>
+              <span>325 (1 กป.)</span>
+              <span>650 (2 กป.)</span>
+              <span>975 (3 กป.)</span>
+              <span>1,300 mL</span>
+            </div>
+          </div>
+
+          <!-- Variable 2: Added Dilution Water (0 to 500 mL) -->
+          <div class="pt-3.5 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="slider-dilution-ml" class="text-xs sm:text-sm font-semibold text-slate-800">
+                2. ปริมาณน้ำที่เติมเจือจาง / น้ำแข็งละลาย <span class="font-normal text-slate-400">(V<sub>น้ำเติม</sub>)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-blue-50/70 border border-blue-200 rounded-xl px-2.5 py-1">
+                <input
+                  id="number-dilution-ml"
+                  type="number"
+                  min="0"
+                  max="500"
+                  step="5"
+                  class="w-16 bg-transparent text-right font-mono text-sm font-bold text-blue-800 tabular-nums focus:outline-none"
+                />
+                <span class="font-mono text-xs font-semibold text-blue-600">mL</span>
+              </div>
+            </div>
+            <input id="slider-dilution-ml" type="range" min="0" max="500" step="5" class="lab-slider" style="--slider-accent: #1D4ED8;" />
+            <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1.5">
+              <span>0 mL (ไม่เจือจาง)</span>
+              <span>175 mL (รวม 500)</span>
+              <span>325 mL (1:1)</span>
+              <span>500 mL</span>
+            </div>
+
+            <!-- C1V1 = C2V2 Callout -->
+            <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-2.5">
+              <div class="px-2 py-1 rounded-lg bg-blue-100 text-blue-800 shrink-0 font-mono text-[11px] font-bold mt-0.5">
+                C₁V₁=C₂V₂
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                เมื่อเติมน้ำเปล่าเพิ่ม ปริมาตรสารละลายรวม (<span id="total-solution-ml-note" class="font-mono font-bold text-slate-900">325 mL</span>) จะเพิ่มขึ้นทำให้<strong class="text-blue-700">ความเข้มข้นลดลง</strong> แต่มวลสารละลายทั้งหมดคงเดิมหากดื่มจนหมดแก้ว
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT PANEL (7 Columns): KPI Cards, Animated Beaker Simulation, Health Reference Gauge -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Concentration KPI Strip -->
+        <section aria-label="ค่าความเข้มข้นของสารละลาย" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">g / 100 mL</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900">มาตรฐานฉลาก</span>
+            </div>
+            <div id="conc-g-100ml" class="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums mt-2">
+              5.846
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">กรัมของสารต่อสารละลาย 100 mL</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">mg / L</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-800">ppm (สารละลายน้ำ)</span>
+            </div>
+            <div id="conc-mg-l" class="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums mt-2">
+              58,461.5
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">มิลลิกรัมของสารต่อสารละลาย 1 ลิตร</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">% w/v</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">ร้อยละมวล/ปริมาตร</span>
+            </div>
+            <div id="conc-wv" class="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums mt-2">
+              5.846%
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">ร้อยละโดยมวลต่อปริมาตรสารละลาย</div>
+          </div>
+        </section>
+
+        <!-- Visual Beaker & Solute Particle Density Card -->
+        <section aria-label="ภาพจำลองแก้วตวงสารละลายแบบเคลื่อนไหว" class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-card">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">
+                ภาพจำลองแก้วตวงสารละลายและอนุภาคตัวถูกละลาย
+              </h2>
+              <p class="text-xs text-slate-500">ระดับของเหลวแสดงปริมาตรรวม (สูงสุด 1,800 mL) และจุดอนุภาคแสดงความเข้มข้น</p>
+            </div>
+            <span id="beaker-conc-badge" class="font-mono text-xs font-bold px-3 py-1 rounded-xl bg-slate-900 text-white self-start sm:self-auto tabular-nums">
+              5.846 g/100 mL
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <!-- Animated SVG Graduated Beaker -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center bg-slate-50/90 rounded-2xl border border-slate-200/80 py-4 px-3">
+              <svg id="solution-beaker-svg" viewBox="0 0 210 230" class="w-44 h-48 overflow-visible" role="img" aria-label="แก้วตวงสารละลายสปอนเซอร์">
+                <defs>
+                  <clipPath id="beaker-interior-clip">
+                    <path d="M44 34 L44 188 Q44 200 56 200 L154 200 Q166 200 166 188 L166 34 Z" />
+                  </clipPath>
+                  <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+                    <stop offset="22%" stop-color="#ffffff" stop-opacity="0.08" />
+                    <stop offset="85%" stop-color="#ffffff" stop-opacity="0.0" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+                  </linearGradient>
+                </defs>
+
+                <ellipse cx="105" cy="208" rx="64" ry="6" fill="#0F172A" fill-opacity="0.08" />
+
+                <g clip-path="url(#beaker-interior-clip)">
+                  <rect
+                    id="beaker-liquid-rect"
+                    x="44"
+                    y="200"
+                    width="122"
+                    height="0"
+                    fill="#EAB308"
+                    fill-opacity="0.55"
+                    style="transition: y 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), fill 0.3s ease;"
+                  />
+
+                  <g id="beaker-meniscus-group" style="transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
+                    <path
+                      id="beaker-meniscus-wave"
+                      class="meniscus-wave"
+                      d="M 34 0 Q 65 -4, 96 0 T 158 0 T 220 0 L 220 12 L 34 12 Z"
+                      fill="#EAB308"
+                      fill-opacity="0.45"
+                    />
+                    <line id="beaker-surface-line" x1="44" y1="0" x2="166" y2="0" stroke="#CA8A04" stroke-width="2" />
+                  </g>
+
+                  <g id="beaker-particles-group"></g>
+
+                  <circle cx="72" cy="186" r="2.2" fill="#FFFFFF" class="bubble-anim" style="animation-delay: 0s;" />
+                  <circle cx="108" cy="192" r="1.8" fill="#FFFFFF" class="bubble-anim" style="animation-delay: 1.2s;" />
+                  <circle cx="138" cy="188" r="2.4" fill="#FFFFFF" class="bubble-anim" style="animation-delay: 2.3s;" />
+
+                  <rect x="44" y="34" width="122" height="166" fill="url(#glass-sheen)" pointer-events="none" />
+                </g>
+
+                <!-- Graduation Ticks (up to 1,800 mL max) -->
+                <g stroke="#475569" stroke-width="1.4" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">
+                  <line x1="44" y1="54" x2="58" y2="54" />
+                  <text x="62" y="57">1500</text>
+                  <line x1="44" y1="88" x2="53" y2="88" />
+                  <line x1="44" y1="122" x2="58" y2="122" />
+                  <text x="62" y="125">900</text>
+                  <line x1="44" y1="156" x2="53" y2="156" />
+                  <line x1="44" y1="176" x2="58" y2="176" />
+                  <text x="62" y="179">325 mL</text>
+                </g>
+
+                <path
+                  d="M36 26 L44 34 L44 188 Q44 200 56 200 L154 200 Q166 200 166 188 L166 34 L173 26"
+                  fill="none"
+                  stroke="#334155"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="text-[11px] font-medium text-slate-500 mt-1">
+                อนุภาคตัวถูกละลาย: <strong id="beaker-solute-caption" class="text-slate-700">น้ำตาลทั้งหมด</strong>
+              </span>
+            </div>
+
+            <!-- Quantitative Breakdown Grid -->
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-[11px] font-semibold text-slate-500">ปริมาตรสารละลายรวม (V<sub>รวม</sub>)</div>
+                <div id="metric-total-volume" class="font-mono text-lg font-bold text-slate-900 tabular-nums mt-0.5">325 mL</div>
+                <div id="metric-volume-breakdown" class="text-[11px] text-slate-500 mt-1">เครื่องดื่ม 325 mL + น้ำเติม 0 mL</div>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-[11px] font-semibold text-slate-500">มวล<span id="metric-solute-name">น้ำตาลทั้งหมด</span>ที่ได้รับ</div>
+                <div id="metric-solute-mass" class="font-mono text-lg font-bold text-amber-800 tabular-nums mt-0.5">19.00 g</div>
+                <div id="metric-solute-equiv" class="text-[11px] text-slate-500 mt-1">เทียบเท่า ~4.8 ช้อนชา</div>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-[11px] font-semibold text-slate-500">อัตราส่วนการเจือจาง (Dilution)</div>
+                <div id="metric-dilution-factor" class="font-mono text-lg font-bold text-blue-700 tabular-nums mt-0.5">1.00x</div>
+                <div id="metric-conc-drop" class="text-[11px] text-slate-500 mt-1">ความเข้มข้น 100% ของสูตรกระป๋อง</div>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                <div class="text-[11px] font-semibold text-slate-500">พลังงานที่ได้รับตามสัดส่วน</div>
+                <div id="metric-energy-kcal" class="font-mono text-lg font-bold text-slate-900 tabular-nums mt-0.5">70 kcal</div>
+                <div id="metric-energy-sub" class="text-[11px] text-slate-500 mt-1">ฉลากระบุ 70 kcal ต่อ 325 mL</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Health Guideline Comparison Gauge & Scientific Explanation -->
+        <section aria-label="เปรียบเทียบเกณฑ์สุขภาพและเหตุผลทางโภชนาการ" class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-card">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800">
+                เกณฑ์สุขภาพและเหตุผลทางโภชนาการ · Health Reference
+              </span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                เปรียบเทียบปริมาณที่ได้รับกับเกณฑ์อ้างอิงต่อวัน
+              </h2>
+            </div>
+            <span id="health-status-badge" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold border self-start sm:self-auto">
+              กำลังประเมิน...
+            </span>
+          </div>
+
+          <!-- Visual Progress Gauge -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 mb-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <span id="guideline-label-short" class="text-xs sm:text-sm font-semibold text-slate-800">
+                เกณฑ์จำกัดต่อวัน
+              </span>
+              <span id="guideline-ratio-text" class="font-mono text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+                79.2%
+              </span>
+            </div>
+
+            <div class="w-full h-4 bg-slate-200/90 rounded-full overflow-hidden p-0.5">
+              <div
+                id="guideline-progress-bar"
+                class="h-full rounded-full transition-all duration-300 ease-out"
+                style="width: 79.2%;"
+              ></div>
+            </div>
+
+            <div class="flex flex-wrap justify-between font-mono text-[11px] text-slate-600 mt-2 gap-1 tabular-nums">
+              <span id="guideline-current-val">ได้รับ: 19.00 g</span>
+              <span id="guideline-limit-val">เกณฑ์อ้างอิง: 24.00 g/วัน</span>
+            </div>
+          </div>
+
+          <!-- Per-Serving / Per-Can / Daily Intake Comparison Strip -->
+          <div class="grid grid-cols-3 gap-2.5 mb-4 text-center">
+            <div class="rounded-xl border border-slate-200/80 bg-white p-2.5">
+              <div class="text-[10px] font-semibold text-slate-400 uppercase">ต่อ 1 หน่วยบริโภค (1 กป.)</div>
+              <div id="breakdown-can-mass" class="font-mono text-sm font-bold text-slate-800 tabular-nums mt-0.5">19.00 g</div>
+              <div id="breakdown-can-ml" class="font-mono text-[10px] text-slate-500">325 mL</div>
+            </div>
+            <div class="rounded-xl border border-slate-200/80 bg-white p-2.5">
+              <div class="text-[10px] font-semibold text-slate-400 uppercase">หากดื่ม 2 กระป๋อง/วัน</div>
+              <div id="breakdown-twocans-mass" class="font-mono text-sm font-bold text-slate-800 tabular-nums mt-0.5">38.00 g</div>
+              <div id="breakdown-twocans-ml" class="font-mono text-[10px] text-slate-500">650 mL</div>
+            </div>
+            <div class="rounded-xl border border-amber-300 bg-amber-50/70 p-2.5">
+              <div class="text-[10px] font-semibold text-amber-900 uppercase">รวมที่เลือกดื่มปัจจุบัน</div>
+              <div id="breakdown-selected-mass" class="font-mono text-sm font-bold text-amber-950 tabular-nums mt-0.5">19.00 g</div>
+              <div id="breakdown-selected-ml" class="font-mono text-[10px] text-amber-800">325 mL</div>
+            </div>
+          </div>
+
+          <!-- Evidence-Based Health Interpretation -->
+          <div id="health-interpretation-box" class="rounded-2xl border p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed transition-colors duration-300">
+            <div class="font-bold text-slate-900" id="health-summary-title">
+              ข้อสรุปด้านสุขภาพ
+            </div>
+            <p id="health-summary-body" class="text-slate-700"></p>
+            <div class="pt-2.5 border-t border-black/10 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white/75 rounded-xl p-2.5">
+                <span class="font-bold text-slate-800 block mb-0.5">ผลกระทบเมื่อได้รับมากเกินไป (Excess Intake):</span>
+                <span id="health-excess-note" class="text-slate-600"></span>
+              </div>
+              <div class="bg-white/75 rounded-xl p-2.5">
+                <span class="font-bold text-slate-800 block mb-0.5">ความจำเป็นทางโภชนาการและกลุ่มเป้าหมาย:</span>
+                <span id="health-low-note" class="text-slate-600"></span>
+              </div>
+            </div>
+            <p id="health-source-note" class="text-[11px] text-slate-500 pt-0.5"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- BOTTOM SECTION: Step-by-Step Math Formulas & 3-Case Test Logger -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Step-by-Step Substitution Formulas (5 Cols) -->
+      <section aria-label="วิธีคำนวณและแปลงหน่วยอัตโนมัติ" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-card">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+              วิธีคำนวณและแปลงหน่วย · Step-by-Step
+            </span>
+            <h2 class="text-base font-bold text-slate-900 mt-1">
+              แสดงการแทนค่าสูตรเคมีแบบเรียลไทม์
+            </h2>
+          </div>
+          <button
+            id="btn-toggle-steps"
+            type="button"
+            class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl transition cursor-pointer"
+          >
+            ย่อ/ขยาย
+          </button>
+        </div>
+
+        <div id="formula-steps-panel" class="space-y-2.5 font-mono text-xs text-slate-700">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="font-sans text-[11px] font-bold text-slate-500 mb-1">ขั้นที่ 1: หามวลตัวถูกละลาย (m) และปริมาตรรวม (V<sub>รวม</sub>)</div>
+            <div id="step-1-mass" class="leading-relaxed text-slate-800"></div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="font-sans text-[11px] font-bold text-slate-500 mb-1">ขั้นที่ 2: คำนวณความเข้มข้นในหน่วย g/100 mL และ % w/v</div>
+            <div id="step-2-conc" class="leading-relaxed text-slate-800"></div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="font-sans text-[11px] font-bold text-slate-500 mb-1">ขั้นที่ 3: แปลงหน่วยความเข้มข้นเป็น mg/L และตรวจสมการเจือจาง</div>
+            <div id="step-3-units" class="leading-relaxed text-slate-800"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Test Cases Logger Table (7 Cols) -->
+      <section aria-label="ตารางบันทึกผลการทดสอบอย่างน้อย 3 กรณี" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">
+                ตารางทดสอบสำหรับ Infographic
+              </span>
+              <span id="case-counter-pill" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                0 / 3+ กรณี
+              </span>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 mt-1">
+              ตารางบันทึกผลการทดสอบ (อย่างน้อย 3 กรณี)
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-copy-summary"
+              type="button"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition cursor-pointer"
+            >
+              คัดลอกผลปัจจุบัน
+            </button>
+            <button
+              id="btn-copy-table"
+              type="button"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 transition cursor-pointer"
+            >
+              คัดลอกตารางลง Infographic
+            </button>
+            <button
+              id="btn-clear-logs"
+              type="button"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer"
+            >
+              ล้างตาราง
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold">#</th>
+                <th class="py-2.5 px-3 font-bold">ผลิตภัณฑ์ &amp; สาร</th>
+                <th class="py-2.5 px-3 font-bold">ดื่ม + น้ำเติม</th>
+                <th class="py-2.5 px-3 font-bold">ความเข้มข้น</th>
+                <th class="py-2.5 px-3 font-bold">สารที่ได้รับ</th>
+                <th class="py-2.5 px-3 font-bold">เทียบเกณฑ์</th>
+                <th class="py-2.5 px-3 font-bold text-center">ลบ</th>
+              </tr>
+            </thead>
+            <tbody id="test-cases-tbody" class="divide-y divide-slate-100 tabular-nums">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        ข้อมูลฉลากอ้างอิง: <strong class="text-slate-700">เครื่องดื่มเกลือแร่ สปอนเซอร์ (Sponsor Original Flavoured) 325 มล.</strong>
+      </div>
+      <div>
+        พัฒนาเพื่อการเรียนรู้เรื่องความเข้มข้นของสารละลายและการแปลผลทางโภชนาการเชิงหลักฐาน
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Interactive Chemistry Simulation Pre-configured with Sponsor Original Flavoured (325 mL) Label Data
+     */
+    (function () {
+      const SPONSOR_SOLUTES = {
+        sugar: {
+          key: 'sugar',
+          nameTh: 'น้ำตาลทั้งหมด',
+          nameEn: 'Total Sugars',
+          unit: 'g',
+          amountPerCan: 19.0,
+          dailyRef: 24.0,
+          refTypeLabel: 'เกณฑ์จำกัดน้ำตาลอิสระ/เติมเพิ่มสูงสุด (WHO / กรมอนามัย ≤ 24 g/วัน)',
+          liquidColor: '#EAB308',
+          particleColor: '#854D0E',
+          barClass: 'bg-amber-500',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          excessNote: 'การได้รับน้ำตาลเกินเกณฑ์ต่อเนื่องเพิ่มพลังงานส่วนเกิน ทำให้ระดับน้ำตาลในเลือดพุ่งสูงเร็ว และเพิ่มความเสี่ยงโรคอ้วน ฟันผุ และโรคไม่ติดต่อเรื้อรัง',
+          lowNote: 'น้ำตาลเติมเพิ่มไม่ใช่สารอาหารจำเป็นที่ร่างกายต้องได้รับขั้นต่ำ (ไม่มีปริมาณขั้นต่ำที่ต้องบริโภค) ร่างกายสามารถรับพลังงานจากคาร์โบไฮเดรตเชิงซ้อนในอาหารหลักได้เพียงพอ',
+          sourceNote: 'แหล่งอ้างอิง: องค์การอนามัยโลก (WHO) และกรมอนามัย แนะนำจำกัดน้ำตาลเติมเพิ่มไม่เกิน 6 ช้อนชา (~24 กรัม/วัน) สำหรับวัยรุ่นและผู้ใหญ่',
+          equivFn: (massMg) => {
+            const grams = massMg / 1000;
+            return `เทียบเท่าช้อนชา (4 g) ~${(grams / 4).toFixed(2)} ช้อนชา`;
+          }
+        },
+        sodium: {
+          key: 'sodium',
+          nameTh: 'โซเดียม',
+          nameEn: 'Sodium',
+          unit: 'mg',
+          amountPerCan: 270.0,
+          dailyRef: 2000.0,
+          refTypeLabel: 'เกณฑ์จำกัดโซเดียมสูงสุดต่อวัน (WHO / กรมอนามัย < 2,000 mg/วัน)',
+          liquidColor: '#FACC15',
+          particleColor: '#0E7490',
+          barClass: 'bg-cyan-600',
+          badgeClass: 'bg-cyan-100 text-cyan-900 border-cyan-300',
+          excessNote: 'การได้รับโซเดียมเกินเกณฑ์เป็นประจำเพิ่มความเสี่ยงภาวะความดันโลหิตสูง ภาวะโซเดียมในเลือดสูง (Hypernatremia) และการเพิ่มภาระการทำงานของไต',
+          lowNote: 'โซเดียมเป็นอิเล็กโทรไลต์ที่จำเป็นต่อการรักษาสมดุลน้ำและการส่งกระแสประสาท แต่คนทั่วไปได้รับจากอาหารประจำวันเพียงพอแล้ว เครื่องดื่มเกลือแร่เหมาะเฉพาะผู้ที่สูญเสียเหงื่อมากจากการออกกำลังกายหนัก',
+          sourceNote: 'แหล่งอ้างอิง: องค์การอนามัยโลก (WHO) และ Thai RDI แนะนำจำกัดโซเดียมไม่เกิน 2,000 mg/วัน (ฉลาก 1 กระป๋อง = 270 mg หรือ 14% Thai RDI)',
+          equivFn: (massMg) => {
+            const saltGrams = (massMg * 2.54) / 1000;
+            return `เทียบเท่าเกลือแกง (NaCl) ~${saltGrams.toFixed(2)} g`;
+          }
+        },
+        potassium: {
+          key: 'potassium',
+          nameTh: 'โพแทสเซียม',
+          nameEn: 'Potassium',
+          unit: 'mg',
+          amountPerCan: 55.0,
+          dailyRef: 3500.0,
+          refTypeLabel: 'ปริมาณแนะนำให้ได้รับต่อวันสำหรับผู้ใหญ่ (WHO / Thai DRI ~ 3,500 mg/วัน)',
+          liquidColor: '#FDE047',
+          particleColor: '#4338CA',
+          barClass: 'bg-indigo-600',
+          badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+          excessNote: 'ในคนที่มีการทำงานของไตปกติ ร่างกายขับโพแทสเซียมส่วนเกินทางปัสสาวะได้ แต่ในผู้ป่วยโรคไตเรื้อรัง การได้รับมากเกินไปเสี่ยงภาวะโพแทสเซียมในเลือดสูง (Hyperkalemia) ซึ่งกระทบจังหวะการเต้นของหัวใจ',
+          lowNote: 'โพแทสเซียมเป็นแร่ธาตุจำเป็นต่อการทำงานของกล้ามเนื้อและหัวใจ แต่เครื่องดื่ม 1 กระป๋องให้โพแทสเซียมเพียง 55 mg (2% Thai RDI) แหล่งหลักที่ดีกว่าคือผัก ผลไม้สด และถั่วต่างๆ',
+          sourceNote: 'แหล่งอ้างอิง: องค์การอนามัยโลก (WHO) แนะนำให้ผู้ใหญ่บริโภคโพแทสเซียมอย่างน้อย 3,510 mg/วัน (~3,500 mg/วัน) จากอาหารธรรมชาติ (ฉลาก 1 กระป๋อง = 55 mg หรือ 2% Thai RDI)',
+          equivFn: (massMg) => `คิดเป็น ${(massMg / 358).toFixed(2)} เท่าของกล้วยหอมขนาดกลาง 1 ผล (~358 mg)`
+        }
+      };
+
+      const state = {
+        productName: 'เครื่องดื่มเกลือแร่ สปอนเซอร์ (Sponsor Original)',
+        activeSoluteKey: 'sugar',
+        canVolumeMl: 325,
+        energyPerCanKcal: 70,
+        soluteAmountPerCan: SPONSOR_SOLUTES.sugar.amountPerCan,
+        dailyRef: SPONSOR_SOLUTES.sugar.dailyRef,
+        consumedMl: 325,
+        dilutionMl: 0,
+        activeCanPreset: 'one',
+        showSteps: true,
+        testCases: []
+      };
+
+      const els = {
+        soluteTabsContainer: document.getElementById('solute-tabs-container'),
+        btnResetSponsor: document.getElementById('btn-reset-sponsor'),
+        btnLogCase: document.getElementById('btn-log-case'),
+        btnLoadSampleCases: document.getElementById('btn-load-sample-cases'),
+        btnToggleSteps: document.getElementById('btn-toggle-steps'),
+        formulaStepsPanel: document.getElementById('formula-steps-panel'),
+
+        statusBanner: document.getElementById('status-banner'),
+        statusBannerInner: document.getElementById('status-banner-inner'),
+        statusBannerDot: document.getElementById('status-banner-dot'),
+        statusBannerText: document.getElementById('status-banner-text'),
+        btnDismissBanner: document.getElementById('btn-dismiss-banner'),
+
+        soluteThemeBar: document.getElementById('solute-theme-bar'),
+        solutePillBadge: document.getElementById('solute-pill-badge'),
+        labelRowSugar: document.getElementById('label-row-sugar'),
+        labelRowSodium: document.getElementById('label-row-sodium'),
+        labelRowPotassium: document.getElementById('label-row-potassium'),
+
+        inputProductName: document.getElementById('input-product-name'),
+        inputServingMl: document.getElementById('input-serving-ml'),
+        inputSoluteAmount: document.getElementById('input-solute-amount'),
+        inputDailyRef: document.getElementById('input-daily-ref'),
+        labelSoluteUnitHint: document.getElementById('label-solute-unit-hint'),
+        labelRefUnitHint: document.getElementById('label-ref-unit-hint'),
+
+        presetBtnHalf: document.getElementById('preset-btn-half'),
+        presetBtnOne: document.getElementById('preset-btn-one'),
+        presetBtnTwo: document.getElementById('preset-btn-two'),
+        presetBtnThree: document.getElementById('preset-btn-three'),
+        servingEquivalentText: document.getElementById('serving-equivalent-text'),
+
+        sliderConsumedMl: document.getElementById('slider-consumed-ml'),
+        numberConsumedMl: document.getElementById('number-consumed-ml'),
+        sliderDilutionMl: document.getElementById('slider-dilution-ml'),
+        numberDilutionMl: document.getElementById('number-dilution-ml'),
+        totalSolutionMlNote: document.getElementById('total-solution-ml-note'),
+
+        concG100ml: document.getElementById('conc-g-100ml'),
+        concMgL: document.getElementById('conc-mg-l'),
+        concWv: document.getElementById('conc-wv'),
+
+        beakerConcBadge: document.getElementById('beaker-conc-badge'),
+        beakerLiquidRect: document.getElementById('beaker-liquid-rect'),
+        beakerMeniscusGroup: document.getElementById('beaker-meniscus-group'),
+        beakerMeniscusWave: document.getElementById('beaker-meniscus-wave'),
+        beakerSurfaceLine: document.getElementById('beaker-surface-line'),
+        beakerParticlesGroup: document.getElementById('beaker-particles-group'),
+        beakerSoluteCaption: document.getElementById('beaker-solute-caption'),
+
+        metricTotalVolume: document.getElementById('metric-total-volume'),
+        metricVolumeBreakdown: document.getElementById('metric-volume-breakdown'),
+        metricSoluteName: document.getElementById('metric-solute-name'),
+        metricSoluteMass: document.getElementById('metric-solute-mass'),
+        metricSoluteEquiv: document.getElementById('metric-solute-equiv'),
+        metricDilutionFactor: document.getElementById('metric-dilution-factor'),
+        metricConcDrop: document.getElementById('metric-conc-drop'),
+        metricEnergyKcal: document.getElementById('metric-energy-kcal'),
+        metricEnergySub: document.getElementById('metric-energy-sub'),
+
+        healthStatusBadge: document.getElementById('health-status-badge'),
+        guidelineLabelShort: document.getElementById('guideline-label-short'),
+        guidelineRatioText: document.getElementById('guideline-ratio-text'),
+        guidelineProgressBar: document.getElementById('guideline-progress-bar'),
+        guidelineCurrentVal: document.getElementById('guideline-current-val'),
+        guidelineLimitVal: document.getElementById('guideline-limit-val'),
+
+        breakdownCanMass: document.getElementById('breakdown-can-mass'),
+        breakdownCanMl: document.getElementById('breakdown-can-ml'),
+        breakdownTwocansMass: document.getElementById('breakdown-twocans-mass'),
+        breakdownTwocansMl: document.getElementById('breakdown-twocans-ml'),
+        breakdownSelectedMass: document.getElementById('breakdown-selected-mass'),
+        breakdownSelectedMl: document.getElementById('breakdown-selected-ml'),
+
+        healthInterpretationBox: document.getElementById('health-interpretation-box'),
+        healthSummaryTitle: document.getElementById('health-summary-title'),
+        healthSummaryBody: document.getElementById('health-summary-body'),
+        healthExcessNote: document.getElementById('health-excess-note'),
+        healthLowNote: document.getElementById('health-low-note'),
+        healthSourceNote: document.getElementById('health-source-note'),
+
+        step1Mass: document.getElementById('step-1-mass'),
+        step2Conc: document.getElementById('step-2-conc'),
+        step3Units: document.getElementById('step-3-units'),
+
+        caseCounterPill: document.getElementById('case-counter-pill'),
+        testCasesTbody: document.getElementById('test-cases-tbody'),
+        btnCopySummary: document.getElementById('btn-copy-summary'),
+        btnCopyTable: document.getElementById('btn-copy-table'),
+        btnClearLogs: document.getElementById('btn-clear-logs')
+      };
+
+      function showBanner(message, type = 'info') {
+        const styles = {
+          info: { box: 'bg-amber-50 text-amber-950 border-amber-300', dot: 'bg-amber-600' },
+          success: { box: 'bg-emerald-50 text-emerald-900 border-emerald-300', dot: 'bg-emerald-600' },
+          warn: { box: 'bg-rose-50 text-rose-900 border-rose-300', dot: 'bg-rose-600' }
+        };
+        const chosen = styles[type] || styles.info;
+        els.statusBannerInner.className = `rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border ${chosen.box}`;
+        els.statusBannerDot.className = `w-2 h-2 rounded-full shrink-0 ${chosen.dot}`;
+        els.statusBannerText.textContent = message;
+        els.statusBanner.classList.remove('hidden');
+      }
+
+      function hideBanner() {
+        els.statusBanner.classList.add('hidden');
+      }
+
+      function getActiveSolute() {
+        return SPONSOR_SOLUTES[state.activeSoluteKey] || SPONSOR_SOLUTES.sugar;
+      }
+
+      function selectSolute(soluteKey) {
+        const solute = SPONSOR_SOLUTES[soluteKey] || SPONSOR_SOLUTES.sugar;
+        state.activeSoluteKey = solute.key;
+        state.soluteAmountPerCan = solute.amountPerCan;
+        state.dailyRef = solute.dailyRef;
+        syncInputsFromState();
+        renderSoluteTabs();
+        updateAllUI();
+      }
+
+      function syncInputsFromState() {
+        const solute = getActiveSolute();
+        els.inputProductName.value = state.productName;
+        els.inputServingMl.value = state.canVolumeMl;
+        els.inputSoluteAmount.value = state.soluteAmountPerCan;
+        els.inputDailyRef.value = state.dailyRef;
+        els.labelSoluteUnitHint.textContent = `(${solute.unit})`;
+        els.labelRefUnitHint.textContent = `(${solute.unit})`;
+
+        els.soluteThemeBar.className = `h-2 w-full transition-colors duration-300 ${solute.barClass}`;
+        els.solutePillBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${solute.badgeClass}`;
+        els.solutePillBadge.textContent = `${solute.nameTh} (${state.soluteAmountPerCan} ${solute.unit})`;
+
+        // Highlight active row inside Nutrition Facts card
+        const rowMap = [
+          { key: 'sugar', el: els.labelRowSugar },
+          { key: 'sodium', el: els.labelRowSodium },
+          { key: 'potassium', el: els.labelRowPotassium }
+        ];
+        rowMap.forEach(({ key, el }) => {
+          if (key === state.activeSoluteKey) {
+            el.className = 'py-1.5 px-2 -mx-2 rounded-lg flex justify-between items-center cursor-pointer transition bg-yellow-100/90 text-slate-950 ring-1 ring-amber-400';
+          } else {
+            el.className = 'py-1.5 px-2 -mx-2 rounded-lg flex justify-between items-center cursor-pointer transition hover:bg-slate-100 text-slate-700';
+          }
+        });
+      }
+
+      function renderSoluteTabs() {
+        els.soluteTabsContainer.innerHTML = '';
+        Object.values(SPONSOR_SOLUTES).forEach((solute) => {
+          const isActive = state.activeSoluteKey === solute.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${
+            isActive
+              ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300'
+          }`;
+          btn.innerHTML = `
+            <span class="w-2 h-2 rounded-full" style="background:${solute.particleColor}"></span>
+            <span>${solute.nameTh} (${solute.amountPerCan} ${solute.unit})</span>
+          `;
+          btn.addEventListener('click', () => selectSolute(solute.key));
+          els.soluteTabsContainer.appendChild(btn);
+        });
+      }
+
+      function computeSimulation() {
+        const solute = getActiveSolute();
+        const safeCanMl = Math.max(1, Number(state.canVolumeMl) || 325);
+        const consumedMl = Math.max(0, Number(state.consumedMl) || 0);
+        const dilutionMl = Math.max(0, Number(state.dilutionMl) || 0);
+        const totalSolutionMl = consumedMl + dilutionMl;
+
+        const amountPerCanDisplay = Math.max(0, Number(state.soluteAmountPerCan) || 0);
+        const amountPerCanGrams = solute.unit === 'mg' ? amountPerCanDisplay / 1000 : amountPerCanDisplay;
+
+        // Initial undiluted concentration
+        const baseConcGPer100Ml = (amountPerCanGrams / safeCanMl) * 100;
+
+        // Mass in consumed beverage (dilution water adds volume without adding solute)
+        const consumedMassGrams = (consumedMl / safeCanMl) * amountPerCanGrams;
+        const consumedMassDisplay = solute.unit === 'mg' ? consumedMassGrams * 1000 : consumedMassGrams;
+        const twoCansMassDisplay = amountPerCanDisplay * 2;
+
+        let concGPer100Ml = 0;
+        let concMgPerL = 0;
+        let concPercentWV = 0;
+
+        if (totalSolutionMl > 0 && consumedMassGrams > 0) {
+          concGPer100Ml = (consumedMassGrams / totalSolutionMl) * 100;
+          concMgPerL = concGPer100Ml * 10000;
+          concPercentWV = concGPer100Ml;
+        }
+
+        const dilutionFactor = consumedMl > 0 ? totalSolutionMl / consumedMl : 1;
+        const retainedPercent = dilutionFactor > 0 ? 100 / dilutionFactor : 100;
+        const dailyRefDisplay = Math.max(0.001, Number(state.dailyRef) || 1);
+        const guidelineRatioPercent = (consumedMassDisplay / dailyRefDisplay) * 100;
+        const energyKcal = (consumedMl / safeCanMl) * state.energyPerCanKcal;
+
+        return {
+          solute,
+          safeCanMl,
+          consumedMl,
+          dilutionMl,
+          totalSolutionMl,
+          amountPerCanDisplay,
+          amountPerCanGrams,
+          baseConcGPer100Ml,
+          consumedMassGrams,
+          consumedMassDisplay,
+          twoCansMassDisplay,
+          concGPer100Ml,
+          concMgPerL,
+          concPercentWV,
+          dilutionFactor,
+          retainedPercent,
+          dailyRefDisplay,
+          guidelineRatioPercent,
+          energyKcal
+        };
+      }
+
+      function formatMass(val, unit) {
+        const decimals = unit === 'mg' ? (val >= 100 ? 1 : 2) : 2;
+        return `${val.toLocaleString('th-TH', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        })} ${unit}`;
+      }
+
+      function renderBeakerVisual(sim) {
+        const maxVisualMl = 1800; // 1300 mL drink + 500 mL water
+        const fillRatio = sim.totalSolutionMl <= 0 ? 0 : Math.min(1, Math.max(0.06, sim.totalSolutionMl / maxVisualMl));
+        const liquidHeight = sim.totalSolutionMl <= 0 ? 0 : Math.round(fillRatio * 158);
+        const surfaceY = 200 - liquidHeight;
+
+        els.beakerLiquidRect.setAttribute('y', String(surfaceY));
+        els.beakerLiquidRect.setAttribute('height', String(liquidHeight));
+        els.beakerLiquidRect.setAttribute('fill', sim.solute.liquidColor);
+
+        // Opacity reflects dilution (more water -> lighter yellow tint)
+        const baseOpacity = 0.65 / Math.sqrt(sim.dilutionFactor || 1);
+        const opacity = sim.totalSolutionMl <= 0 ? 0 : Math.min(0.75, Math.max(0.18, baseOpacity));
+        els.beakerLiquidRect.setAttribute('fill-opacity', opacity.toFixed(2));
+
+        els.beakerMeniscusGroup.setAttribute('transform', `translate(0, ${surfaceY})`);
+        els.beakerMeniscusWave.setAttribute('fill', sim.solute.liquidColor);
+        els.beakerMeniscusWave.setAttribute('fill-opacity', Math.min(0.85, opacity + 0.14).toFixed(2));
+        els.beakerSurfaceLine.setAttribute('stroke', '#CA8A04');
+        els.beakerMeniscusGroup.style.opacity = sim.totalSolutionMl > 0 ? '1' : '0';
+
+        // Particle density proportional to concentration
+        els.beakerParticlesGroup.innerHTML = '';
+        if (liquidHeight > 10 && sim.consumedMassGrams > 0) {
+          const normalizedDensity = sim.baseConcGPer100Ml > 0 ? (sim.concGPer100Ml / sim.baseConcGPer100Ml) : 0;
+          const particleCount = Math.min(44, Math.max(5, Math.round(normalizedDensity * 32)));
+          for (let i = 0; i < particleCount; i++) {
+            const hashX = ((i * 79 + 23) % 104) + 52;
+            const spanY = Math.max(10, liquidHeight - 14);
+            const hashY = surfaceY + 7 + (((i * 53 + 17) % 100) / 100) * spanY;
+            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('cx', String(hashX));
+            dot.setAttribute('cy', String(hashY.toFixed(1)));
+            dot.setAttribute('r', i % 3 === 0 ? '2.5' : '1.9');
+            dot.setAttribute('fill', sim.solute.particleColor);
+            dot.setAttribute('fill-opacity', '0.62');
+            dot.setAttribute('class', 'particle-float');
+            dot.style.animationDelay = `${(i % 7) * 0.45}s`;
+            els.beakerParticlesGroup.appendChild(dot);
+          }
+        }
+      }
+
+      function renderHealthComparison(sim) {
+        const ratio = sim.guidelineRatioPercent;
+        const unit = sim.solute.unit;
+        const isPotassiumAI = sim.solute.key === 'potassium';
+
+        els.guidelineLabelShort.textContent = sim.solute.refTypeLabel;
+        els.guidelineRatioText.textContent = `${ratio.toFixed(1)}% ของเกณฑ์ต่อวัน`;
+        els.guidelineCurrentVal.textContent = `ได้รับ: ${formatMass(sim.consumedMassDisplay, unit)}`;
+        els.guidelineLimitVal.textContent = `เกณฑ์อ้างอิง: ${formatMass(sim.dailyRefDisplay, unit)}/วัน`;
+
+        const barWidth = Math.min(100, Math.max(0, ratio));
+        els.guidelineProgressBar.style.width = `${barWidth.toFixed(1)}%`;
+
+        let badgeClass = '';
+        let barClass = '';
+        let boxClass = '';
+        let statusTitle = '';
+        let summaryBody = '';
+
+        if (isPotassiumAI) {
+          badgeClass = 'bg-indigo-100 text-indigo-900 border-indigo-300';
+          barClass = 'bg-indigo-600';
+          boxClass = 'bg-indigo-50/70 border-indigo-200';
+          statusTitle = `ได้รับ ${ratio.toFixed(1)}% ของปริมาณแนะนำต่อวัน (AI)`;
+          summaryBody = `การดื่ม ${state.productName} ปริมาณ ${sim.consumedMl.toLocaleString('th-TH')} mL ให้โพแทสเซียม ${formatMass(sim.consumedMassDisplay, unit)} คิดเป็น ${ratio.toFixed(1)}% ของปริมาณที่แนะนำต่อวัน (${formatMass(sim.dailyRefDisplay, unit)}/วัน) ซึ่งช่วยทดแทนเกลือแร่บางส่วนหลังเสียเหงื่อ แต่ไม่ใช่แหล่งโพแทสเซียมหลักของร่างกาย`;
+        } else if (ratio > 100) {
+          badgeClass = 'bg-rose-100 text-rose-800 border-rose-300';
+          barClass = 'bg-rose-600';
+          boxClass = 'bg-rose-50/75 border-rose-200';
+          statusTitle = `เกินเพดานจำกัดสูงสุด (${ratio.toFixed(1)}%)`;
+          summaryBody = `การดื่มปริมาณ ${sim.consumedMl.toLocaleString('th-TH')} mL ทำให้ได้รับ${sim.solute.nameTh} ${formatMass(sim.consumedMassDisplay, unit)} ซึ่งสูงกว่าเพดานสูงสุดต่อวัน (${formatMass(sim.dailyRefDisplay, unit)}/วัน) อยู่ ${formatMass(sim.consumedMassDisplay - sim.dailyRefDisplay, unit)} โดยยังไม่รวมปริมาณจากอาหารมื้อหลัก`;
+        } else if (ratio >= 70) {
+          badgeClass = 'bg-amber-100 text-amber-900 border-amber-300';
+          barClass = 'bg-amber-500';
+          boxClass = 'bg-amber-50/80 border-amber-300';
+          statusTitle = `ใกล้ถึงเพดานสูงสุด (${ratio.toFixed(1)}%)`;
+          summaryBody = `การดื่มปริมาณ ${sim.consumedMl.toLocaleString('th-TH')} mL ทำให้ได้รับ${sim.solute.nameTh} ${formatMass(sim.consumedMassDisplay, unit)} คิดเป็น ${ratio.toFixed(1)}% ของเพดานจำกัดต่อวัน หากดื่มเพิ่มหรือรับประทานอาหารรสจัด/หวานจัดในวันเดียวกันจะเกินเกณฑ์ทันที`;
+        } else {
+          badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+          barClass = 'bg-emerald-600';
+          boxClass = 'bg-emerald-50/70 border-emerald-200';
+          statusTitle = `อยู่ในเกณฑ์จำกัด (${ratio.toFixed(1)}%)`;
+          summaryBody = `การดื่มปริมาณ ${sim.consumedMl.toLocaleString('th-TH')} mL ทำให้ได้รับ${sim.solute.nameTh} ${formatMass(sim.consumedMassDisplay, unit)} (${ratio.toFixed(1)}% ของเพดานสูงสุดต่อวัน) เหมาะสมกับการชดเชยน้ำและพลังงานหลังออกกำลังกายหรือเสียเหงื่อมาก`;
+        }
+
+        els.healthStatusBadge.className = `inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold border self-start sm:self-auto ${badgeClass}`;
+        els.healthStatusBadge.textContent = statusTitle;
+        els.guidelineProgressBar.className = `h-full rounded-full transition-all duration-300 ease-out ${barClass}`;
+        els.healthInterpretationBox.className = `rounded-2xl border p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed transition-colors duration-300 ${boxClass}`;
+
+        els.healthSummaryTitle.textContent = `การแปลผลด้านสุขภาพสำหรับ "${sim.solute.nameTh}" (${sim.solute.nameEn})`;
+        els.healthSummaryBody.textContent = summaryBody;
+        els.healthExcessNote.textContent = sim.solute.excessNote;
+        els.healthLowNote.textContent = sim.solute.lowNote;
+        els.healthSourceNote.textContent = sim.solute.sourceNote;
+      }
+
+      function renderCalculationsAndSteps(sim) {
+        const unit = sim.solute.unit;
+
+        els.beakerSoluteCaption.textContent = `${sim.solute.nameTh} (${sim.solute.nameEn})`;
+        els.concG100ml.textContent = sim.concGPer100Ml.toFixed(3);
+        els.concMgL.textContent = sim.concMgPerL.toLocaleString('th-TH', { maximumFractionDigits: 1 });
+        els.concWv.textContent = `${sim.concPercentWV.toFixed(3)}%`;
+
+        els.beakerConcBadge.textContent = `${sim.concGPer100Ml.toFixed(3)} g/100 mL`;
+        els.metricTotalVolume.textContent = `${sim.totalSolutionMl.toLocaleString('th-TH')} mL`;
+        els.metricVolumeBreakdown.textContent = `เครื่องดื่ม ${sim.consumedMl.toLocaleString('th-TH')} mL + น้ำเติม ${sim.dilutionMl.toLocaleString('th-TH')} mL`;
+        els.metricSoluteName.textContent = sim.solute.nameTh;
+        els.metricSoluteMass.textContent = formatMass(sim.consumedMassDisplay, unit);
+        els.metricSoluteEquiv.textContent = sim.consumedMassGrams > 0 ? sim.solute.equivFn(sim.consumedMassGrams * 1000) : 'เทียบเท่า 0';
+        els.metricDilutionFactor.textContent = `${sim.dilutionFactor.toFixed(2)}x`;
+        els.metricConcDrop.textContent = sim.dilutionMl > 0
+          ? `ความเข้มข้นลดลงเหลือ ${sim.retainedPercent.toFixed(1)}% ของสูตรกระป๋อง`
+          : 'ยังไม่เจือจาง (ความเข้มข้น 100% ของสูตรกระป๋อง)';
+
+        els.metricEnergyKcal.textContent = `${sim.energyKcal.toFixed(0)} kcal`;
+        els.metricEnergySub.textContent = `ตามสัดส่วน ${(sim.consumedMl / sim.safeCanMl).toFixed(2)} กระป๋อง`;
+
+        els.breakdownCanMass.textContent = formatMass(sim.amountPerCanDisplay, unit);
+        els.breakdownCanMl.textContent = `${sim.safeCanMl} mL`;
+        els.breakdownTwocansMass.textContent = formatMass(sim.twoCansMassDisplay, unit);
+        els.breakdownTwocansMl.textContent = `${sim.safeCanMl * 2} mL`;
+        els.breakdownSelectedMass.textContent = formatMass(sim.consumedMassDisplay, unit);
+        els.breakdownSelectedMl.textContent = `${sim.consumedMl} mL`;
+
+        const massGramsStr = sim.consumedMassGrams.toFixed(4);
+        els.step1Mass.textContent =
+          `m = (${sim.consumedMl} mL ÷ ${sim.safeCanMl} mL) × ${state.soluteAmountPerCan} ${unit} = ${formatMass(sim.consumedMassDisplay, unit)} (${massGramsStr} g) | Vรวม = ${sim.consumedMl} + ${sim.dilutionMl} = ${sim.totalSolutionMl} mL`;
+
+        if (sim.totalSolutionMl > 0) {
+          els.step2Conc.textContent =
+            `C = (${massGramsStr} g ÷ ${sim.totalSolutionMl} mL) × 100 = ${sim.concGPer100Ml.toFixed(3)} g/100 mL = ${sim.concPercentWV.toFixed(3)} % w/v`;
+          els.step3Units.textContent =
+            `${sim.concGPer100Ml.toFixed(3)} g/100 mL × 10,000 = ${sim.concMgPerL.toFixed(1)} mg/L | C₁V₁ = (${sim.baseConcGPer100Ml.toFixed(3)})(${sim.consumedMl}) = (${sim.concGPer100Ml.toFixed(3)})(${sim.totalSolutionMl})`;
+        } else {
+          els.step2Conc.textContent = 'C = 0.000 g/100 mL (ปริมาตรสารละลายรวมเป็น 0 mL)';
+          els.step3Units.textContent = '0.0 mg/L';
+        }
+      }
+
+      function renderCanPresetButtons() {
+        const cansCount = state.canVolumeMl > 0 ? state.consumedMl / state.canVolumeMl : 0;
+        els.servingEquivalentText.textContent = `${cansCount.toFixed(2)} กระป๋อง`;
+
+        const buttons = [
+          { key: 'half', el: els.presetBtnHalf },
+          { key: 'one', el: els.presetBtnOne },
+          { key: 'two', el: els.presetBtnTwo },
+          { key: 'three', el: els.presetBtnThree }
+        ];
+
+        buttons.forEach(({ key, el }) => {
+          const active = state.activeCanPreset === key;
+          el.className = `py-2 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer text-center ${
+            active
+              ? 'border-amber-600 bg-amber-600 text-white shadow-2xs'
+              : 'border-slate-200 bg-slate-50/90 hover:bg-amber-50 text-slate-700'
+          }`;
+        });
+      }
+
+      function updateAllUI() {
+        const sim = computeSimulation();
+
+        els.sliderConsumedMl.value = sim.consumedMl;
+        els.numberConsumedMl.value = sim.consumedMl;
+        els.sliderDilutionMl.value = sim.dilutionMl;
+        els.numberDilutionMl.value = sim.dilutionMl;
+        els.totalSolutionMlNote.textContent = `${sim.totalSolutionMl.toLocaleString('th-TH')} mL`;
+
+        syncInputsFromState();
+        renderCanPresetButtons();
+        renderBeakerVisual(sim);
+        renderHealthComparison(sim);
+        renderCalculationsAndSteps(sim);
+        renderTestCasesTable();
+      }
+
+      function logCurrentCase() {
+        const sim = computeSimulation();
+        const entry = {
+          id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          productName: state.productName,
+          soluteNameTh: sim.solute.nameTh,
+          unit: sim.solute.unit,
+          consumedMl: sim.consumedMl,
+          dilutionMl: sim.dilutionMl,
+          concGPer100Ml: sim.concGPer100Ml,
+          concMgPerL: sim.concMgPerL,
+          intakeDisplay: sim.consumedMassDisplay,
+          ratioPercent: sim.guidelineRatioPercent
+        };
+        state.testCases.push(entry);
+        renderTestCasesTable();
+        showBanner(`บันทึกกรณีทดสอบที่ ${state.testCases.length} (${entry.soluteNameTh}: ${entry.consumedMl} + ${entry.dilutionMl} mL) แล้ว`, 'success');
+      }
+
+      function loadThreeSampleCases() {
+        const sim = computeSimulation();
+        const unit = sim.solute.unit;
+        const canMl = sim.safeCanMl;
+        const ref = sim.dailyRefDisplay;
+
+        const makeCase = (cMl, dMl) => {
+          const totalV = cMl + dMl;
+          const massG = (cMl / canMl) * sim.amountPerCanGrams;
+          const massDisp = unit === 'mg' ? massG * 1000 : massG;
+          const c100 = totalV > 0 ? (massG / totalV) * 100 : 0;
+          return {
+            id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            productName: state.productName,
+            soluteNameTh: sim.solute.nameTh,
+            unit,
+            consumedMl: cMl,
+            dilutionMl: dMl,
+            concGPer100Ml: c100,
+            concMgPerL: c100 * 10000,
+            intakeDisplay: massDisp,
+            ratioPercent: (massDisp / ref) * 100
+          };
+        };
+
+        // Case 1: 1 can (325 mL) undiluted
+        // Case 2: 2 cans (650 mL) undiluted
+        // Case 3: 1 can (325 mL) + 175 mL water/melted ice (500 mL total)
+        state.testCases = [
+          makeCase(canMl, 0),
+          makeCase(canMl * 2, 0),
+          makeCase(canMl, 175)
+        ];
+        renderTestCasesTable();
+        showBanner(`สร้างตัวอย่าง 3 กรณีทดสอบสำหรับ "${sim.solute.nameTh}" (1 กป., 2 กป., และ 1 กป.+น้ำ 175 mL) เรียบร้อยแล้ว`, 'info');
+      }
+
+      function renderTestCasesTable() {
+        const count = state.testCases.length;
+        els.caseCounterPill.textContent = `${count} / 3+ กรณี`;
+        els.caseCounterPill.className = count >= 3
+          ? 'font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+          : 'font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700';
+
+        if (count === 0) {
+          els.testCasesTbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-7 px-4 text-center text-xs text-slate-400">
+                ยังไม่มีรายการบันทึก — กดปุ่ม <strong class="text-slate-600">"+ บันทึกกรณีทดสอบปัจจุบัน"</strong> หรือ <strong class="text-slate-600">"สร้างตัวอย่าง 3 กรณีทดสอบ (Sponsor 325 mL)"</strong>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        els.testCasesTbody.innerHTML = '';
+        state.testCases.forEach((item, idx) => {
+          const statusLabel =
+            item.ratioPercent > 100
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">เกินเกณฑ์ (${item.ratioPercent.toFixed(1)}%)</span>`
+              : item.ratioPercent >= 70
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">ใกล้เกณฑ์ (${item.ratioPercent.toFixed(1)}%)</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">อยู่ในเกณฑ์ (${item.ratioPercent.toFixed(1)}%)</span>`;
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/90 transition-colors';
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-500">${idx + 1}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(item.productName)} <span class="text-amber-800 font-bold">(${escapeHtml(item.soluteNameTh)})</span></td>
+            <td class="py-2.5 px-3 font-mono text-slate-700">${item.consumedMl} + ${item.dilutionMl} mL</td>
+            <td class="py-2.5 px-3 font-mono text-slate-700">${item.concGPer100Ml.toFixed(3)} g/100mL<span class="block text-[10px] text-slate-400">${item.concMgPerL.toLocaleString('th-TH', { maximumFractionDigits: 1 })} mg/L</span></td>
+            <td class="py-2.5 px-3 font-mono font-bold text-amber-900">${formatMass(item.intakeDisplay, item.unit)}</td>
+            <td class="py-2.5 px-3">${statusLabel}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" data-remove-id="${item.id}" class="text-xs text-rose-600 hover:text-rose-800 font-semibold cursor-pointer px-2 py-1 rounded-lg hover:bg-rose-50">
+                ลบ
+              </button>
+            </td>
+          `;
+          els.testCasesTbody.appendChild(tr);
+        });
+
+        els.testCasesTbody.querySelectorAll('[data-remove-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-remove-id');
+            state.testCases = state.testCases.filter((c) => c.id !== id);
+            renderTestCasesTable();
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copyTextHelper(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showBanner(successMsg, 'success');
+        } catch (err) {
+          showBanner('ไม่สามารถคัดลอกอัตโนมัติได้ในเบราว์เซอร์นี้', 'warn');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      function copySummaryToClipboard() {
+        const sim = computeSimulation();
+        const text = [
+          `ผลิตภัณฑ์: ${state.productName} | สารที่ศึกษา: ${sim.solute.nameTh}`,
+          `ปริมาตรเครื่องดื่ม: ${sim.consumedMl} mL | เติมน้ำ: ${sim.dilutionMl} mL | ปริมาตรรวม: ${sim.totalSolutionMl} mL`,
+          `ความเข้มข้น: ${sim.concGPer100Ml.toFixed(3)} g/100 mL | ${sim.concMgPerL.toFixed(1)} mg/L | ${sim.concPercentWV.toFixed(3)} % w/v`,
+          `ปริมาณสารที่ได้รับ: ${formatMass(sim.consumedMassDisplay, sim.solute.unit)} (${sim.guidelineRatioPercent.toFixed(1)}% ของเกณฑ์ ${formatMass(sim.dailyRefDisplay, sim.solute.unit)}/วัน)`
+        ].join('\n');
+        copyTextHelper(text, 'คัดลอกผลการคำนวณปัจจุบันลงคลิปบอร์ดแล้ว');
+      }
+
+      function copyTableToClipboard() {
+        if (state.testCases.length === 0) {
+          showBanner('ยังไม่มีข้อมูลในตารางให้คัดลอก กรุณากดบันทึกหรือสร้างตัวอย่าง 3 กรณีทดสอบก่อน', 'warn');
+          return;
+        }
+        const header = 'กรณีที่\tผลิตภัณฑ์\tสารที่ศึกษา\tดื่ม(mL)\tน้ำเติม(mL)\tความเข้มข้น(g/100mL)\tความเข้มข้น(mg/L)\tสารที่ได้รับ\tเทียบเกณฑ์ต่อวัน(%)';
+        const rows = state.testCases.map((c, idx) =>
+          `${idx + 1}\t${c.productName}\t${c.soluteNameTh}\t${c.consumedMl}\t${c.dilutionMl}\t${c.concGPer100Ml.toFixed(3)}\t${c.concMgPerL.toFixed(1)}\t${c.intakeDisplay.toFixed(2)} ${c.unit}\t${c.ratioPercent.toFixed(1)}%`
+        );
+        copyTextHelper([header, ...rows].join('\n'), 'คัดลอกตารางทดสอบทั้งหมดเรียบร้อย (พร้อมวางใน Canva / Google Docs / Excel)');
+      }
+
+      function bindEvents() {
+        els.btnDismissBanner.addEventListener('click', hideBanner);
+
+        els.btnResetSponsor.addEventListener('click', () => {
+          state.productName = 'เครื่องดื่มเกลือแร่ สปอนเซอร์ (Sponsor Original)';
+          state.canVolumeMl = 325;
+          state.consumedMl = 325;
+          state.dilutionMl = 0;
+          state.activeCanPreset = 'one';
+          selectSolute(state.activeSoluteKey);
+          showBanner('คืนค่าข้อมูลฉลาก Sponsor Original (325 mL) เรียบร้อยแล้ว', 'info');
+        });
+
+        els.labelRowSugar.addEventListener('click', () => selectSolute('sugar'));
+        els.labelRowSodium.addEventListener('click', () => selectSolute('sodium'));
+        els.labelRowPotassium.addEventListener('click', () => selectSolute('potassium'));
+
+        els.inputProductName.addEventListener('input', (e) => {
+          state.productName = e.target.value.trim() || 'เครื่องดื่มเกลือแร่ สปอนเซอร์';
+          updateAllUI();
+        });
+
+        const bindNum = (el, key, minV, maxV) => {
+          el.addEventListener('input', () => {
+            const v = parseFloat(el.value);
+            if (!Number.isNaN(v)) {
+              state[key] = Math.min(maxV, Math.max(minV, v));
+              updateAllUI();
+            }
+          });
+        };
+
+        bindNum(els.inputServingMl, 'canVolumeMl', 10, 2000);
+        bindNum(els.inputSoluteAmount, 'soluteAmountPerCan', 0, 5000);
+        bindNum(els.inputDailyRef, 'dailyRef', 0.1, 20000);
+
+        els.presetBtnHalf.addEventListener('click', () => {
+          state.consumedMl = 162.5;
+          state.activeCanPreset = 'half';
+          updateAllUI();
+        });
+        els.presetBtnOne.addEventListener('click', () => {
+          state.consumedMl = 325;
+          state.activeCanPreset = 'one';
+          updateAllUI();
+        });
+        els.presetBtnTwo.addEventListener('click', () => {
+          state.consumedMl = 650;
+          state.activeCanPreset = 'two';
+          updateAllUI();
+        });
+        els.presetBtnThree.addEventListener('click', () => {
+          state.consumedMl = 975;
+          state.activeCanPreset = 'three';
+          updateAllUI();
+        });
+
+        els.sliderConsumedMl.addEventListener('input', (e) => {
+          state.consumedMl = Number(e.target.value);
+          state.activeCanPreset = 'custom';
+          updateAllUI();
+        });
+        els.numberConsumedMl.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!Number.isNaN(val)) {
+            state.consumedMl = Math.min(1300, Math.max(0, val));
+            state.activeCanPreset = 'custom';
+            updateAllUI();
+          }
+        });
+
+        els.sliderDilutionMl.addEventListener('input', (e) => {
+          state.dilutionMl = Number(e.target.value);
+          updateAllUI();
+        });
+        els.numberDilutionMl.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!Number.isNaN(val)) {
+            state.dilutionMl = Math.min(500, Math.max(0, val));
+            updateAllUI();
+          }
+        });
+
+        els.btnToggleSteps.addEventListener('click', () => {
+          state.showSteps = !state.showSteps;
+          els.formulaStepsPanel.classList.toggle('hidden', !state.showSteps);
+        });
+
+        els.btnLogCase.addEventListener('click', logCurrentCase);
+        els.btnLoadSampleCases.addEventListener('click', loadThreeSampleCases);
+        els.btnCopySummary.addEventListener('click', copySummaryToClipboard);
+        els.btnCopyTable.addEventListener('click', copyTableToClipboard);
+        els.btnClearLogs.addEventListener('click', () => {
+          state.testCases = [];
+          renderTestCasesTable();
+          showBanner('ล้างรายการในตารางทดสอบทั้งหมดแล้ว', 'info');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        renderSoluteTabs();
+        syncInputsFromState();
+        bindEvents();
+        updateAllUI();
+      });
+    })();
+  </script>
+</body>
+</html>
